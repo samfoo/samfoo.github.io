@@ -1,8 +1,32 @@
 {
-  "last_updated": "2026-11-29T18:30:36",
-  "days": 150,
+  "last_updated": "2026-11-29T18:51:05",
+  "days": 160,
   "fitness_age": 39.18527166077023,
   "weight": [
+    {
+      "date": "2026-06-30",
+      "weight_kg": 87.94,
+      "bmi": 25.700000762939453,
+      "body_fat_pct": 23.6,
+      "muscle_mass_kg": 34.88,
+      "bone_mass_kg": 5.11
+    },
+    {
+      "date": "2026-07-01",
+      "weight_kg": 87.18,
+      "bmi": 25.5,
+      "body_fat_pct": 23.9,
+      "muscle_mass_kg": 34.69,
+      "bone_mass_kg": 5.02
+    },
+    {
+      "date": "2026-07-02",
+      "weight_kg": 87.49,
+      "bmi": 25.600000381469727,
+      "body_fat_pct": 23.7,
+      "muscle_mass_kg": 34.77,
+      "bone_mass_kg": 5.06
+    },
     {
       "date": "2026-07-03",
       "weight_kg": 87.83,
@@ -853,6 +877,136 @@
     }
   ],
   "daily_stats": [
+    {
+      "date": "2026-06-23",
+      "steps": 16848,
+      "step_goal": 5660,
+      "calories": 3402.0,
+      "active_calories": 1170.0,
+      "avg_hr": null,
+      "resting_hr": 60,
+      "intensity_minutes": 170,
+      "vo2max": 47.1,
+      "sleep_hours": null,
+      "sleep_score": null
+    },
+    {
+      "date": "2026-06-24",
+      "steps": 6907,
+      "step_goal": 6780,
+      "calories": 2557.0,
+      "active_calories": 325.0,
+      "avg_hr": null,
+      "resting_hr": 56,
+      "intensity_minutes": 17,
+      "vo2max": null,
+      "sleep_hours": 9.17,
+      "sleep_score": 72
+    },
+    {
+      "date": "2026-06-25",
+      "steps": 13940,
+      "step_goal": 6810,
+      "calories": 3203.0,
+      "active_calories": 971.0,
+      "avg_hr": null,
+      "resting_hr": 57,
+      "intensity_minutes": 127,
+      "vo2max": 47.2,
+      "sleep_hours": 8.7,
+      "sleep_score": 81
+    },
+    {
+      "date": "2026-06-26",
+      "steps": 6600,
+      "step_goal": 8240,
+      "calories": 2436.0,
+      "active_calories": 204.0,
+      "avg_hr": null,
+      "resting_hr": 56,
+      "intensity_minutes": 2,
+      "vo2max": null,
+      "sleep_hours": 8.38,
+      "sleep_score": 77
+    },
+    {
+      "date": "2026-06-27",
+      "steps": 25124,
+      "step_goal": 8080,
+      "calories": 3963.0,
+      "active_calories": 1731.0,
+      "avg_hr": null,
+      "resting_hr": 54,
+      "intensity_minutes": 295,
+      "vo2max": 47.1,
+      "sleep_hours": 8.0,
+      "sleep_score": 86
+    },
+    {
+      "date": "2026-06-28",
+      "steps": 9875,
+      "step_goal": 9790,
+      "calories": 2565.0,
+      "active_calories": 333.0,
+      "avg_hr": null,
+      "resting_hr": 52,
+      "intensity_minutes": 4,
+      "vo2max": null,
+      "sleep_hours": 9.32,
+      "sleep_score": 79
+    },
+    {
+      "date": "2026-06-29",
+      "steps": 5204,
+      "step_goal": 9810,
+      "calories": 2610.0,
+      "active_calories": 378.0,
+      "avg_hr": null,
+      "resting_hr": 51,
+      "intensity_minutes": 29,
+      "vo2max": null,
+      "sleep_hours": 8.18,
+      "sleep_score": 97
+    },
+    {
+      "date": "2026-06-30",
+      "steps": 12145,
+      "step_goal": 9350,
+      "calories": 3156.0,
+      "active_calories": 936.0,
+      "avg_hr": null,
+      "resting_hr": 56,
+      "intensity_minutes": 123,
+      "vo2max": 47.0,
+      "sleep_hours": 6.78,
+      "sleep_score": 74
+    },
+    {
+      "date": "2026-07-01",
+      "steps": 13524,
+      "step_goal": 9630,
+      "calories": 2610.0,
+      "active_calories": 399.0,
+      "avg_hr": null,
+      "resting_hr": 56,
+      "intensity_minutes": 0,
+      "vo2max": null,
+      "sleep_hours": 7.48,
+      "sleep_score": 81
+    },
+    {
+      "date": "2026-07-02",
+      "steps": 13632,
+      "step_goal": 10410,
+      "calories": 3044.0,
+      "active_calories": 829.0,
+      "avg_hr": null,
+      "resting_hr": 52,
+      "intensity_minutes": 99,
+      "vo2max": 47.1,
+      "sleep_hours": 8.93,
+      "sleep_score": 90
+    },
     {
       "date": "2026-07-03",
       "steps": 14231,
@@ -2816,6 +2970,16 @@
       "avg_speed_kph": 9.4
     },
     {
+      "date": "2026-11-27",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 16.0,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-11-26",
       "name": "Chicago - [Plan] 2026-W48 \u00b7 Tempo 2\u00d78min",
       "type": "running",
@@ -2836,6 +3000,16 @@
       "avg_speed_kph": 10.0
     },
     {
+      "date": "2026-11-23",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 16.0,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-11-22",
       "name": "Chicago Running",
       "type": "running",
@@ -2846,6 +3020,16 @@
       "avg_speed_kph": 9.7
     },
     {
+      "date": "2026-11-20",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 16.0,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-11-18",
       "name": "Chicago Running",
       "type": "running",
@@ -2854,6 +3038,16 @@
       "avg_hr": 141.0,
       "calories": 499.0,
       "avg_speed_kph": 9.3
+    },
+    {
+      "date": "2026-11-17",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 16.0,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
     },
     {
       "date": "2026-11-11",
@@ -2986,6 +3180,16 @@
       "avg_speed_kph": 9.4
     },
     {
+      "date": "2026-10-01",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 5.3,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-09-29",
       "name": "Chicago Running",
       "type": "running",
@@ -2994,6 +3198,16 @@
       "avg_hr": 139.0,
       "calories": 462.0,
       "avg_speed_kph": 10.4
+    },
+    {
+      "date": "2026-09-28",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 8.0,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
     },
     {
       "date": "2026-09-26",
@@ -3056,6 +3270,16 @@
       "avg_speed_kph": 9.6
     },
     {
+      "date": "2026-09-14",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 18.7,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-09-08",
       "name": "Chicago Running",
       "type": "running",
@@ -3066,6 +3290,16 @@
       "avg_speed_kph": 9.3
     },
     {
+      "date": "2026-09-07",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 16.0,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-09-05",
       "name": "Chicago Road Cycling",
       "type": "road_biking",
@@ -3074,6 +3308,16 @@
       "avg_hr": 141.0,
       "calories": 1438.0,
       "avg_speed_kph": 27.9
+    },
+    {
+      "date": "2026-09-03",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 21.3,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
     },
     {
       "date": "2026-09-03",
@@ -3096,6 +3340,16 @@
       "avg_speed_kph": 9.0
     },
     {
+      "date": "2026-08-31",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 21.3,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-08-30",
       "name": "Chicago Running",
       "type": "running",
@@ -3116,6 +3370,16 @@
       "avg_speed_kph": 10.3
     },
     {
+      "date": "2026-08-27",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 21.3,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-08-25",
       "name": "Chicago Running",
       "type": "running",
@@ -3124,6 +3388,16 @@
       "avg_hr": 147.0,
       "calories": 601.0,
       "avg_speed_kph": 9.7
+    },
+    {
+      "date": "2026-08-24",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 21.3,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
     },
     {
       "date": "2026-08-23",
@@ -3146,6 +3420,16 @@
       "avg_speed_kph": 9.9
     },
     {
+      "date": "2026-08-17",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 10.7,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-08-15",
       "name": "Chicago Running",
       "type": "running",
@@ -3154,6 +3438,16 @@
       "avg_hr": 142.0,
       "calories": 1309.0,
       "avg_speed_kph": 9.9
+    },
+    {
+      "date": "2026-08-13",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 21.3,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
     },
     {
       "date": "2026-08-12",
@@ -3166,6 +3460,16 @@
       "avg_speed_kph": 9.7
     },
     {
+      "date": "2026-08-10",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 21.3,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-08-08",
       "name": "Chicago Running",
       "type": "running",
@@ -3174,6 +3478,16 @@
       "avg_hr": 149.0,
       "calories": 1349.0,
       "avg_speed_kph": 8.1
+    },
+    {
+      "date": "2026-08-06",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 18.7,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
     },
     {
       "date": "2026-08-05",
@@ -3216,6 +3530,16 @@
       "avg_speed_kph": 2.1
     },
     {
+      "date": "2026-07-30",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 18.7,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-07-29",
       "name": "Chicago - [Plan] 2026-W31 \u00b7 Strides 6\u00d720",
       "type": "running",
@@ -3234,6 +3558,16 @@
       "avg_hr": 144.0,
       "calories": 505.0,
       "avg_speed_kph": 9.2
+    },
+    {
+      "date": "2026-07-27",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 16.0,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
     },
     {
       "date": "2026-07-24",
@@ -3296,6 +3630,16 @@
       "avg_speed_kph": 8.6
     },
     {
+      "date": "2026-07-13",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 10.7,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-07-10",
       "name": "Chicago Running",
       "type": "running",
@@ -3306,6 +3650,16 @@
       "avg_speed_kph": 9.7
     },
     {
+      "date": "2026-07-09",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 21.3,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
+    },
+    {
       "date": "2026-07-07",
       "name": "Chicago Running",
       "type": "running",
@@ -3314,6 +3668,16 @@
       "avg_hr": 142.0,
       "calories": 826.0,
       "avg_speed_kph": 9.0
+    },
+    {
+      "date": "2026-07-06",
+      "name": "Strength Training",
+      "type": "strength_training",
+      "distance_km": null,
+      "duration_min": 10.7,
+      "avg_hr": null,
+      "calories": null,
+      "avg_speed_kph": null
     },
     {
       "date": "2026-07-05",
@@ -3343,6 +3707,46 @@
       "duration_min": 42.6,
       "avg_hr": 144.0,
       "calories": 548.0,
+      "avg_speed_kph": 9.1
+    },
+    {
+      "date": "2026-06-30",
+      "name": "Chicago Running",
+      "type": "running",
+      "distance_km": 3.75,
+      "duration_min": 22.5,
+      "avg_hr": 155.0,
+      "calories": 326.0,
+      "avg_speed_kph": 10.0
+    },
+    {
+      "date": "2026-06-27",
+      "name": "Chicago Running",
+      "type": "running",
+      "distance_km": 21.02,
+      "duration_min": 143.4,
+      "avg_hr": 147.0,
+      "calories": 1771.0,
+      "avg_speed_kph": 8.8
+    },
+    {
+      "date": "2026-06-25",
+      "name": "Chicago Running",
+      "type": "running",
+      "distance_km": 6.95,
+      "duration_min": 43.5,
+      "avg_hr": 143.0,
+      "calories": 604.0,
+      "avg_speed_kph": 9.6
+    },
+    {
+      "date": "2026-06-23",
+      "name": "Chicago Running",
+      "type": "running",
+      "distance_km": 11.74,
+      "duration_min": 77.7,
+      "avg_hr": 146.0,
+      "calories": 977.0,
       "avg_speed_kph": 9.1
     }
   ]

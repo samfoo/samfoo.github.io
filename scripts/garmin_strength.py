@@ -23,16 +23,24 @@ Usage:
     ./scripts/garmin_strength.py --week 2026-W48 --day B --date 2026-11-27
     ./scripts/garmin_strength.py --week 2026-W48 --day A --dry-run  # build only, no upload
 
-The log line it parses looks like:
-    - **Day A (Mon):** squat 3×5 @ 105 · bench 3×5 @ 67.5 (RPE7–8)
-Multiple set-groups per lift are fine ("1×5 @ 70 then 1×3 @ 75"); unknown lifts
-are skipped with a warning.
+Parsing notes:
+  - Only the four main barbell lifts (squat/bench/deadlift/OHP) are uploaded;
+    accessories (RDL, rows, curls, pull-ups, climbing…) are treated as segment
+    boundaries and ignored.
+  - Exercises are split by keyword, not delimiter, so both the new "·"-style
+    ("squat 3×5 @ 105 · bench 3×5 @ 67.5") and the old space-separated style
+    ("squat 4×5 @ 95kg  bench 4×5 @ 62.5kg") parse.
+  - Comma groups sharing one weight work ("1×7, 1×6, 1×5, 1×3 @ 60kg" = four
+    sets @60), as do per-group weights ("2×6 @ 100kg, 2×4 @ 100kg").
+  - When a week has both a prescription line and an actual line for a day, the
+    line yielding the most real sets (weights present) wins.
 """
 import argparse
 import datetime as dt
 import re
 import sys
 import tempfile
+from collections import OrderedDict
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -41,65 +49,111 @@ LOGS = ROOT / "training" / "logs"
 
 # lift keyword -> (ExerciseCategory name, exercise-name enum class, name-enum member)
 EXERCISE_MAP = {
-    "squat":     ("SQUAT",          "SquatExerciseName",         "BARBELL_BACK_SQUAT"),
-    "bench":     ("BENCH_PRESS",    "BenchPressExerciseName",    "BARBELL_BENCH_PRESS"),
-    "deadlift":  ("DEADLIFT",       "DeadliftExerciseName",      "BARBELL_DEADLIFT"),
-    "ohp":       ("SHOULDER_PRESS", "ShoulderPressExerciseName", "BARBELL_SHOULDER_PRESS"),
-    "overhead":  ("SHOULDER_PRESS", "ShoulderPressExerciseName", "BARBELL_SHOULDER_PRESS"),
-    "press":     ("SHOULDER_PRESS", "ShoulderPressExerciseName", "BARBELL_SHOULDER_PRESS"),
+    "squat":    ("SQUAT",          "SquatExerciseName",         "BARBELL_BACK_SQUAT"),
+    "bench":    ("BENCH_PRESS",    "BenchPressExerciseName",    "BARBELL_BENCH_PRESS"),
+    "deadlift": ("DEADLIFT",       "DeadliftExerciseName",      "BARBELL_DEADLIFT"),
+    "ohp":      ("SHOULDER_PRESS", "ShoulderPressExerciseName", "BARBELL_SHOULDER_PRESS"),
 }
 
-# a set group like "3×5 @ 105" or "1x5 @ 70kg"
-SET_RE = re.compile(r"(\d+)\s*[×x]\s*(\d+)\s*@\s*([\d.]+)", re.IGNORECASE)
+# Keywords that mark a new exercise segment. Target lifts map to an EXERCISE_MAP
+# key; accessories map to None (they bound a segment but aren't uploaded).
+# Order matters: more specific phrases first so they mask shorter ones.
+BOUNDARY = [
+    ("front squat", None), ("overhead squat", None),
+    ("back squat", "squat"), ("squat", "squat"),
+    ("bench", "bench"),
+    ("romanian deadlift", None), ("single leg", None),
+    ("deadlift", "deadlift"), ("rdl", None),
+    ("overhead press", "ohp"), ("shoulder press", "ohp"),
+    ("military press", "ohp"), ("ohp", "ohp"),
+    ("incline", None), ("row", None), ("pull-up", None), ("pullup", None),
+    ("pull up", None), ("chin", None), ("lunge", None), ("core", None),
+    ("curl", None), ("hammer", None), ("plank", None), ("dip", None),
+    ("climb", None), ("kettlebell", None), ("fly", None), ("raise", None),
+    ("extension", None), ("warm", None),
+]
 
-
-def iso_week_monday(week: str) -> date:
-    """'2026-W48' -> the Monday date of that ISO week."""
-    year, wk = week.split("-W")
-    return date.fromisocalendar(int(year), int(wk), 1)
-
+# "S×R" with an optional "@ W"
+SET_RE = re.compile(r"(\d+)\s*[×x]\s*(\d+)(?:\s*@\s*([\d.]+))?", re.IGNORECASE)
 
 _WEEKDAY = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
 
 
-def find_lift_line(week: str, day: str) -> str:
-    """Return the raw '- **Day A ...:** ...' line for the given day (A/B)."""
+def iso_week_monday(week: str) -> date:
+    year, wk = week.split("-W")
+    return date.fromisocalendar(int(year), int(wk), 1)
+
+
+def find_lift_lines(week: str, day: str) -> list[str]:
+    """All raw '- **Day A ...:** ...' lines for the given day (there can be a
+    prescription line and an actual line)."""
     path = LOGS / f"{week}.md"
     if not path.exists():
         sys.exit(f"No log file: {path}")
     want = day.upper()
+    out = []
     for line in path.read_text().splitlines():
         m = re.match(r"\s*-\s*\*\*(?:Test\s+)?Day\s+([AB])\b", line)
         if m and m.group(1).upper() == want:
-            return line
-    sys.exit(f"No 'Day {want}' lift line found in {path.name}")
+            out.append(line)
+    return out
+
+
+def parse_set_groups(text: str):
+    """Parse 'S×R @ W' groups from a segment, back-filling a shared trailing
+    weight to earlier comma groups. Returns [(sets, reps, weight_kg), ...]."""
+    groups = [[int(s), int(r), (float(w) if w else None)]
+              for s, r, w in SET_RE.findall(text)]
+    last = None
+    for g in reversed(groups):
+        if g[2] is None:
+            g[2] = last
+        else:
+            last = g[2]
+    return [(s, r, w) for s, r, w in groups if w is not None]
 
 
 def parse_lifts(line: str):
     """-> (weekday_hint|None, [(lift_key, [(sets,reps,weight), ...]), ...])."""
-    # weekday hint from "Day A (Mon)"
     hint = None
     mh = re.search(r"\((Mon|Tue|Wed|Thu|Fri|Sat|Sun)\)", line, re.IGNORECASE)
     if mh:
         hint = _WEEKDAY[mh.group(1).lower()[:3]]
-    # strip the "- **Day A (...):**" label and any trailing "(RPE..)" note
-    body = re.sub(r"^\s*-\s*\*\*.*?:\*\*", "", line)
-    body = re.sub(r"\((?:RPE|climb)[^)]*\)", "", body, flags=re.IGNORECASE)
-    results = []
-    for chunk in body.split("·"):
-        chunk = chunk.strip()
-        if not chunk or "___" in chunk:
+    body = re.sub(r"^\s*-\s*\*\*.*?:\*\*", "", line)       # drop the "Day A:" label
+    body = re.sub(r"\([^)]*\)", "", body)                  # drop notes: (warmups…), (RPE…), (didn't have plates…)
+
+    low = body.lower()
+    masked = [False] * len(low)
+    marks = []  # (start, end, target_key_or_None)
+    for kw, target in BOUNDARY:
+        for m in re.finditer(re.escape(kw), low):
+            if not any(masked[m.start():m.end()]):
+                marks.append((m.start(), m.end(), target))
+                for i in range(m.start(), m.end()):
+                    masked[i] = True
+    marks.sort()
+
+    results = OrderedDict()
+    for i, (s, e, target) in enumerate(marks):
+        if target is None:
             continue
-        sets = [(int(s), int(r), float(w)) for s, r, w in SET_RE.findall(chunk)]
-        if not sets:
-            continue
-        lead = chunk[: chunk.find(re.search(r"\d", chunk).group())].strip().lower()
-        key = next((k for k in EXERCISE_MAP if k in lead), None)
-        if key is None:
-            print(f"  ! skipping unrecognised lift: {chunk!r}", file=sys.stderr)
-            continue
-        results.append((key, sets))
-    return hint, results
+        seg_end = marks[i + 1][0] if i + 1 < len(marks) else len(body)
+        sets = parse_set_groups(body[e:seg_end])
+        if sets:
+            results.setdefault(target, []).extend(sets)
+    return hint, list(results.items())
+
+
+def select_day(week: str, day: str):
+    """Pick the lift line with the most real sets (actual beats prescription)."""
+    best = (None, [])
+    best_sets = -1
+    for line in find_lift_lines(week, day):
+        hint, ex = parse_lifts(line)
+        n = sum(s for _, groups in ex for (s, _, _) in groups)
+        if n > best_sets:
+            best, best_sets = (hint, ex), n
+    return best
 
 
 def build_fit(session_dt: dt.datetime, exercises) -> bytes:
@@ -184,6 +238,16 @@ def build_fit(session_dt: dt.datetime, exercises) -> bytes:
     return builder.build().to_bytes()
 
 
+def session_datetime(week, day, exercises, hint, date_arg, time_arg):
+    if date_arg:
+        d = date.fromisoformat(date_arg)
+    else:
+        offset = hint if hint is not None else (0 if day.upper() == "A" else 3)
+        d = iso_week_monday(week) + timedelta(days=offset)
+    hh, mm = map(int, time_arg.split(":"))
+    return dt.datetime(d.year, d.month, d.day, hh, mm)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Upload a strength session to Garmin from a week log")
     ap.add_argument("--week", required=True, help="ISO week, e.g. 2026-W48")
@@ -193,20 +257,13 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="Build the FIT and summarise; do not upload")
     args = ap.parse_args()
 
-    line = find_lift_line(args.week, args.day)
-    hint, exercises = parse_lifts(line)
+    hint, exercises = select_day(args.week, args.day)
     if not exercises:
-        sys.exit("No parseable lifts on that day (nothing logged yet?).")
+        print(f"{args.week} Day {args.day.upper()}: no parseable lifts — skipping.")
+        return
 
-    if args.date:
-        d = date.fromisoformat(args.date)
-    else:
-        offset = hint if hint is not None else (0 if args.day.upper() == "A" else 3)
-        d = iso_week_monday(args.week) + timedelta(days=offset)
-    hh, mm = map(int, args.time.split(":"))
-    session_dt = dt.datetime(d.year, d.month, d.day, hh, mm)
+    session_dt = session_datetime(args.week, args.day, exercises, hint, args.date, args.time)
 
-    total_sets = sum(len(s) for _, s in exercises for s in [s])  # groups
     print(f"Session: {session_dt:%Y-%m-%d %H:%M}  (week {args.week}, Day {args.day.upper()})")
     for key, sets in exercises:
         pretty = " + ".join(f"{s}×{r} @ {w:g}kg" for s, r, w in sets)
@@ -216,9 +273,8 @@ def main() -> None:
     n_sets = sum(s for _, sets in exercises for (s, _, _) in sets)
     print(f"Built FIT: {len(fit_bytes)} bytes, {n_sets} working sets.")
 
-    # round-trip sanity check
     from fit_tool.fit_file import FitFile
-    FitFile.from_bytes(fit_bytes)
+    FitFile.from_bytes(fit_bytes)  # round-trip sanity check
     print("FIT round-trip parse: OK")
 
     if args.dry_run:
@@ -234,11 +290,12 @@ def main() -> None:
     api.login(str(Path.home() / ".garth"))
     resp = api.upload_activity(fit_path)
     try:
-        detail = resp.json() if hasattr(resp, "json") else resp
+        result = resp.json()["detailedImportResult"] if hasattr(resp, "json") else resp
+        failures = result.get("failures", []) if isinstance(result, dict) else []
+        print("Uploaded →", result.get("uploadId") if isinstance(result, dict) else result,
+              "FAILURES:" if failures else "ok", failures or "")
     except Exception:
-        detail = getattr(resp, "status_code", resp)
-    print("Uploaded →", detail)
-    print("Check Garmin Connect; rename the activity there if you like.")
+        print("Uploaded →", resp)
 
 
 if __name__ == "__main__":
