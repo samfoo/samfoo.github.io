@@ -92,6 +92,7 @@ def workout_catalog():
         # W46 (travel home) & W47 (re-entry, jet lag): no structured run workout.
         "2026-W48": ("Tempo 2×8min Z3",        [warmup(), repeat(2, [tempo(8), jog(120)]), cooldown()]),  # quality back post-travel
         "2026-W49": ("Tempo 2×8min Z3",        [warmup(), repeat(2, [tempo(8), jog(120)]), cooldown()]),  # Amsterdam travel week
+        "2026-W50": ("Tempo 2×8min Z3",        [warmup(), repeat(2, [tempo(8), jog(120)]), cooldown()]),  # Amsterdam full week
     }
 
 

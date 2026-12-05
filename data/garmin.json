@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-11-29T18:51:05",
+  "last_updated": "2026-12-05T09:47:07",
   "days": 160,
-  "fitness_age": 39.18527166077023,
+  "fitness_age": 39.11705309979092,
   "weight": [
     {
       "date": "2026-06-30",
@@ -874,87 +874,49 @@
       "body_fat_pct": 21.6,
       "muscle_mass_kg": 33.76,
       "bone_mass_kg": 4.91
+    },
+    {
+      "date": "2026-11-30",
+      "weight_kg": 83.96,
+      "bmi": 24.5,
+      "body_fat_pct": 21.8,
+      "muscle_mass_kg": 33.81,
+      "bone_mass_kg": 4.91
+    },
+    {
+      "date": "2026-12-01",
+      "weight_kg": 84.35,
+      "bmi": 24.600000381469727,
+      "body_fat_pct": 22.1,
+      "muscle_mass_kg": 33.9,
+      "bone_mass_kg": 4.92
+    },
+    {
+      "date": "2026-12-02",
+      "weight_kg": 84.3,
+      "bmi": 24.600000381469727,
+      "body_fat_pct": 21.6,
+      "muscle_mass_kg": 33.89,
+      "bone_mass_kg": 4.96
+    },
+    {
+      "date": "2026-12-03",
+      "weight_kg": 84.42,
+      "bmi": 24.700000762939453,
+      "body_fat_pct": 22.0,
+      "muscle_mass_kg": 33.92,
+      "bone_mass_kg": 4.94
+    },
+    {
+      "date": "2026-12-04",
+      "weight_kg": 83.49,
+      "bmi": 24.399999618530273,
+      "body_fat_pct": 22.0,
+      "muscle_mass_kg": 33.69,
+      "bone_mass_kg": 4.85
     }
   ],
   "daily_stats": [
-    {
-      "date": "2026-06-23",
-      "steps": 16848,
-      "step_goal": 5660,
-      "calories": 3402.0,
-      "active_calories": 1170.0,
-      "avg_hr": null,
-      "resting_hr": 60,
-      "intensity_minutes": 170,
-      "vo2max": 47.1,
-      "sleep_hours": null,
-      "sleep_score": null
-    },
-    {
-      "date": "2026-06-24",
-      "steps": 6907,
-      "step_goal": 6780,
-      "calories": 2557.0,
-      "active_calories": 325.0,
-      "avg_hr": null,
-      "resting_hr": 56,
-      "intensity_minutes": 17,
-      "vo2max": null,
-      "sleep_hours": 9.17,
-      "sleep_score": 72
-    },
-    {
-      "date": "2026-06-25",
-      "steps": 13940,
-      "step_goal": 6810,
-      "calories": 3203.0,
-      "active_calories": 971.0,
-      "avg_hr": null,
-      "resting_hr": 57,
-      "intensity_minutes": 127,
-      "vo2max": 47.2,
-      "sleep_hours": 8.7,
-      "sleep_score": 81
-    },
-    {
-      "date": "2026-06-26",
-      "steps": 6600,
-      "step_goal": 8240,
-      "calories": 2436.0,
-      "active_calories": 204.0,
-      "avg_hr": null,
-      "resting_hr": 56,
-      "intensity_minutes": 2,
-      "vo2max": null,
-      "sleep_hours": 8.38,
-      "sleep_score": 77
-    },
-    {
-      "date": "2026-06-27",
-      "steps": 25124,
-      "step_goal": 8080,
-      "calories": 3963.0,
-      "active_calories": 1731.0,
-      "avg_hr": null,
-      "resting_hr": 54,
-      "intensity_minutes": 295,
-      "vo2max": 47.1,
-      "sleep_hours": 8.0,
-      "sleep_score": 86
-    },
-    {
-      "date": "2026-06-28",
-      "steps": 9875,
-      "step_goal": 9790,
-      "calories": 2565.0,
-      "active_calories": 333.0,
-      "avg_hr": null,
-      "resting_hr": 52,
-      "intensity_minutes": 4,
-      "vo2max": null,
-      "sleep_hours": 9.32,
-      "sleep_score": 79
-    },
     {
       "date": "2026-06-29",
       "steps": 5204,
@@ -2946,19 +2908,127 @@
     },
     {
       "date": "2026-11-29",
-      "steps": 4637,
+      "steps": 5735,
       "step_goal": 9170,
-      "calories": 1575.0,
-      "active_calories": 194.0,
+      "calories": 2384.0,
+      "active_calories": 214.0,
       "avg_hr": null,
       "resting_hr": 54,
       "intensity_minutes": 8,
       "vo2max": null,
       "sleep_hours": 9.03,
       "sleep_score": 89
+    },
+    {
+      "date": "2026-11-30",
+      "steps": 4918,
+      "step_goal": 8830,
+      "calories": 2598.0,
+      "active_calories": 426.0,
+      "avg_hr": null,
+      "resting_hr": 54,
+      "intensity_minutes": 46,
+      "vo2max": null,
+      "sleep_hours": 8.37,
+      "sleep_score": 90
+    },
+    {
+      "date": "2026-12-01",
+      "steps": 14185,
+      "step_goal": 8050,
+      "calories": 2913.0,
+      "active_calories": 736.0,
+      "avg_hr": null,
+      "resting_hr": 58,
+      "intensity_minutes": 87,
+      "vo2max": 47.6,
+      "sleep_hours": 8.1,
+      "sleep_score": 73
+    },
+    {
+      "date": "2026-12-02",
+      "steps": 7529,
+      "step_goal": 8670,
+      "calories": 2515.0,
+      "active_calories": 339.0,
+      "avg_hr": null,
+      "resting_hr": 55,
+      "intensity_minutes": 19,
+      "vo2max": null,
+      "sleep_hours": 8.33,
+      "sleep_score": 81
+    },
+    {
+      "date": "2026-12-03",
+      "steps": 11254,
+      "step_goal": 8560,
+      "calories": 2953.0,
+      "active_calories": 776.0,
+      "avg_hr": null,
+      "resting_hr": 54,
+      "intensity_minutes": 85,
+      "vo2max": 47.6,
+      "sleep_hours": 7.4,
+      "sleep_score": 81
+    },
+    {
+      "date": "2026-12-04",
+      "steps": 3850,
+      "step_goal": 8830,
+      "calories": 2242.0,
+      "active_calories": 76.0,
+      "avg_hr": null,
+      "resting_hr": 53,
+      "intensity_minutes": 0,
+      "vo2max": null,
+      "sleep_hours": 8.8,
+      "sleep_score": 83
+    },
+    {
+      "date": "2026-12-05",
+      "steps": 13009,
+      "step_goal": 8340,
+      "calories": 1681.0,
+      "active_calories": 883.0,
+      "avg_hr": null,
+      "resting_hr": 59,
+      "intensity_minutes": 143,
+      "vo2max": 47.5,
+      "sleep_hours": null,
+      "sleep_score": null
     }
   ],
   "activities": [
+    {
+      "date": "2026-12-05",
+      "name": "Chicago Running",
+      "type": "running",
+      "distance_km": 11.37,
+      "duration_min": 70.8,
+      "avg_hr": 139.0,
+      "calories": 898.0,
+      "avg_speed_kph": 9.6
+    },
+    {
+      "date": "2026-12-03",
+      "name": "Chicago - [Plan] 2026-W49 \u00b7 Tempo 2\u00d78min",
+      "type": "running",
+      "distance_km": 6.85,
+      "duration_min": 39.2,
+      "avg_hr": 149.0,
+      "calories": 546.0,
+      "avg_speed_kph": 10.5
+    },
+    {
+      "date": "2026-12-01",
+      "name": "Chicago Running",
+      "type": "running",
+      "distance_km": 6.53,
+      "duration_min": 40.3,
+      "avg_hr": 140.0,
+      "calories": 532.0,
+      "avg_speed_kph": 9.7
+    },
     {
       "date": "2026-11-28",
       "name": "Chicago Running",
@@ -3718,36 +3788,6 @@
       "avg_hr": 155.0,
       "calories": 326.0,
       "avg_speed_kph": 10.0
-    },
-    {
-      "date": "2026-06-27",
-      "name": "Chicago Running",
-      "type": "running",
-      "distance_km": 21.02,
-      "duration_min": 143.4,
-      "avg_hr": 147.0,
-      "calories": 1771.0,
-      "avg_speed_kph": 8.8
-    },
-    {
-      "date": "2026-06-25",
-      "name": "Chicago Running",
-      "type": "running",
-      "distance_km": 6.95,
-      "duration_min": 43.5,
-      "avg_hr": 143.0,
-      "calories": 604.0,
-      "avg_speed_kph": 9.6
-    },
-    {
-      "date": "2026-06-23",
-      "name": "Chicago Running",
-      "type": "running",
-      "distance_km": 11.74,
-      "duration_min": 77.7,
-      "avg_hr": 146.0,
-      "calories": 977.0,
-      "avg_speed_kph": 9.1
     }
   ]
 }
